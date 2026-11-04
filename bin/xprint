@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+set -e
+
+# xprint is easier to remember than lp
+
+# options not needed if set via ~/.cups/lpoptions
+# lp -o InputSlot=Bottom -o PageSize=Letter "$@"
+lp "$@"
