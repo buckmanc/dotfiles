@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 if [[ -f ~/.bash_aliases ]]; then
     . ~/.bash_aliases
 fi
@@ -137,6 +139,7 @@ addtopath "${HOME}/go/bin"
 addtopath "${pyPath}"
 addtopath "${pyPath}/scripts"
 addtopath "$HOME/.local/bin"
+addtopath "$HOME/.cargo/bin/"
 addtopath "${streamlinkPath}"
 addtopath "${jqPath}"
 addtopath "${ANDROID_HOME}/cmdline-tools/latest/bin"
@@ -335,4 +338,11 @@ if [[ "$OSTYPE" == "cygwin" ]]
 then
 	# bug fix for grep on Windows
 	export LC_ALL="en_US.UTF-8"
+fi
+
+if (type pay-respects > /dev/null 2>&1)
+then
+	eval "$(pay-respects bash --alias fuck)"
+else
+	alias fuck="echo 'fr'"
 fi
