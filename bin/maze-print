@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+set -e
+
+tempPath="$(mktemp --tmpdir maze.XXXXXX.png)"
+
+"$HOME/bin/maze" 15 20 "$tempPath"
+lp "$tempPath"

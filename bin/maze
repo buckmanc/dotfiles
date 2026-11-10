@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+
+#!/usr/bin/env bash
+# usage: maze.sh WIDTH HEIGHT OUTPUT.png [extra "knossos generate" options...]
+# env:   TARGET_PX=2400  approximate pixel size of the longer image side
+set -euo pipefail
+
+[ $# -ge 1 ] || { echo "usage: $0 WIDTH HEIGHT OUTPUT.png [knossos options]" >&2; exit 1; }
+cells_w=$1 cells_h=$2 out=$3
+shift 3
+target=${TARGET_PX:-2400}
+
+# Pixel sizes: wall = 1 unit, passage = 4 units, margin = 5 units.
+# The image is then about (5 * cells + 11) units on each axis.
+longest=$(( cells_w > cells_h ? cells_w : cells_h ))
+unit=$(( target / (5 * longest + 11) ))
+(( unit >= 1 )) || unit=1
+wall=$unit
+passage=$(( 4 * unit ))
+margin=$(( 5 * unit ))
+
+knossos generate -W "$cells_w" -H "$cells_h" "$@" \
+  image -O "$out" --wall-size "$wall" --passage-size "$passage" --margin "$margin"
+
+# Punch out the entrance (top-left) and exit (bottom-right) in the outer wall.
+read -r W H < <(magick identify -format '%w %h\n' "$out")
+
+x1=$(( margin + wall ))
+x2=$(( x1 + passage - 1 ))
+y1=$margin
+y2=$(( margin + wall - 1 ))
+
+X1=$(( W - margin - wall - passage ))
+X2=$(( W - margin - wall - 1 ))
+Y1=$(( H - margin - wall ))
+Y2=$(( H - margin - 1 ))
+
+magick "$out" -fill '#ffffff' \
+  -draw "rectangle $x1,$y1 $x2,$y2" \
+  -draw "rectangle $X1,$Y1 $X2,$Y2" \
+  "$out"
