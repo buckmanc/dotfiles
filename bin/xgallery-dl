@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+set -e
+
 # use ~/.config/gallery-dl/config.json for config
 # use --list-keywords to show what dir/file name fields are available for this url
 # the main purpose of this script is to provide an optional private config path that can be kept out of source control
@@ -9,6 +11,12 @@
 # gallery-dl "$@" ; fg
 
 privateConfigPath="$HOME/.config/gallery-dl/private.json"
+# not thread safe but so far so yolo
+logPath="$TEMP/xgallery-dl.log"
+
+sanitize(){
+	perl -pe 's/(None_|_None)+//g;'
+}
 
 args=()
 
@@ -17,4 +25,49 @@ then
 	args+=(--config "$privateConfigPath")
 fi
 
-gallery-dl "${args[@]}" "$@"
+rm -f "$logPath"
+gallery-dl --exec "realpath {} >> '$logPath'" "${args[@]}" "$@"
+
+if [[ -f "$logPath" ]]
+then
+	paths="$(cat "$logPath")"
+
+	if [[ -n "$paths" ]]
+	then
+		firstPath="$(echo "$paths" | head -n1)"
+		outDir="$(dirname "$firstPath")"
+
+		if [[ "$(echo "$paths" | wc -l)" -gt 1 ]]
+		then
+			firstFileNameFull="$(basename "$firstPath")"
+			firstFileName="${firstFileNameFull%.*}"	
+			ext="${firstFileNameFull##*.}"	
+
+			chillName="$(echo "$firstFileName" | sanitize | perl -pe 's/_\d{3,4}$//g;')"
+
+			mergedPath="$outDir/${chillName}_merged.$ext"
+
+			echo "merging..."
+
+			echo "$paths" | magick @- -append "$mergedPath"
+				
+		fi
+
+		echo "sanitizing..."
+		while read -r path
+		do
+			fileNameFull="$(basename "$path")"
+			outPath="$outDir/$(echo "$fileNameFull" | sanitize)"
+
+			if [[ ! "$path" -ef "$outPath" ]]
+			then
+				mv --backup=numbered "$path" "$outPath"
+			fi
+			
+
+
+		done < <(echo "$paths")
+
+	fi
+fi
+

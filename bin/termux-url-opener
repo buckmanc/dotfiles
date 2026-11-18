@@ -70,7 +70,8 @@ then
 		# exec bash
 		export PATH="$PATH:/data/data/com.termux/files/usr/bin"
 		export PATH="$PATH:$HOME/.local/bin"
-		"$HOME/.local/bin/yt-dlp" --paths home:"$outDir" "$1"
+		# gotta call it like this to get it working via Android share menu
+		python3 "$HOME/.local/bin/yt-dlp" --paths home:"$outDir" "$1"
 	elif echo "$1" | grep -iq "teeturtle.com"
 	then
 		$HOME/bin/download-teeturtle "$1" "$outDir"
