@@ -1,5 +1,5 @@
 # Gboard Dictionary version:1
-	2921	en-US
+	2949	en-US
 	3D	en-US
 	achey	en-US
 	adamantine	en-US
@@ -51,6 +51,7 @@
 	audiobook	en-US
 	audiobooks	en-US
 	autocatching	en-US
+	autothysis	en-US
 	axe	en-US
 	axe's	en-US
 	B2B	en-US
@@ -113,6 +114,7 @@
 	calc	en-US
 	calcifications	en-US
 	calcs	en-US
+	camo	en-US
 	cancelled	en-US
 	cancelling	en-US
 	Canfield's	en-US
@@ -226,12 +228,14 @@
 	doneness	en-US
 	donut	en-US
 	doofus	en-US
+	doula	en-US
 	DQ	en-US
 	dropbox	en-US
 	dryables	en-US
 	duddy	en-US
 	dudette	en-US
 	Duggar	en-US
+	Dunkin' Donuts	en-US
 	Duplo	en-US
 	Duplos	en-US
 	durian	en-US
@@ -278,6 +282,8 @@
 	frans	en-US
 	freakout	en-US
 	friendos	en-US
+	frisbee	en-US
+	frisbees	en-US
 	frutti	en-US
 	fuddy	en-US
 	Fukushima	en-US
@@ -353,6 +359,7 @@
 	hubbers	en-US
 	hun	en-US
 	hurty	en-US
+	HVAC	en-US
 	hyperdrive	en-US
 	Ibanez	en-US
 	ideation	en-US
@@ -395,6 +402,7 @@
 	joven	en-US
 	joycon	en-US
 	joycons	en-US
+	JSAB	en-US
 	judgy	en-US
 	Jumanji	en-US
 	Juneteenth	en-US
@@ -422,6 +430,7 @@
 	lavalier	en-US
 	Layton	en-US
 	Legos	en-US
+	Lenexa	en-US
 	Lenscrafters	en-US
 	LeVar	en-US
 	Levenger	en-US
@@ -465,6 +474,7 @@
 	megalodon	en-US
 	meme'd	en-US
 	Menards	en-US
+	mentee	en-US
 	merch	en-US
 	metalcore	en-US
 	metroidvania	en-US
@@ -668,6 +678,7 @@
 	secrеting	en-US
 	selah	en-US
 	Sephora	en-US
+	Sevcon	en-US
 	SGDQ	en-US
 	SGDQ2017	en-US
 	SGDQ2018	en-US
@@ -682,6 +693,7 @@
 	Shang	en-US
 	Shia	en-US
 	shifter	en-US
+	Shirobon	en-US
 	shitshow	en-US
 	Shoney's	en-US
 	shoppy	en-US
@@ -705,6 +717,7 @@
 	societally	en-US
 	sockies	en-US
 	sp	en-US
+	Spiderbait	en-US
 	spilt	en-US
 	spoop	en-US
 	spotify	en-US
@@ -750,8 +763,10 @@
 	timelines	en-US
 	timestamped	en-US
 	timestamps	en-US
+	timey	en-US
 	tippy	en-US
 	todo	en-US
+	Tolkienian	en-US
 	Tollywood	en-US
 	toml	en-US
 	toon	en-US
@@ -760,6 +775,7 @@
 	transgressive	en-US
 	transphobic	en-US
 	treaters	en-US
+	trepidatious	en-US
 	trippy	en-US
 	Trumpers	en-US
 	tupper	en-US
@@ -774,6 +790,7 @@
 	uncomplicatedly	en-US
 	underpowered	en-US
 	undiagnosed	en-US
+	unfalsifiable	en-US
 	unfort	en-US
 	ungrounded	en-US
 	ungrouped	en-US
@@ -782,6 +799,7 @@
 	unjam	en-US
 	unjamming	en-US
 	unkillable	en-US
+	unmovingly	en-US
 	Uno	en-US
 	unparsable	en-US
 	unregrettable	en-US
@@ -873,7 +891,7 @@
 	zonked	en-US
 	zonking	en-US
 	Zootopia	en-US
-	3061	en-US
+	2956	en-US
 	Adolin	en-US
 	Adolin's	en-US
 	Adonalsium	en-US
@@ -936,6 +954,7 @@
 	Coruscanti	en-US
 	Cosmere	en-US
 	cosmere	en-US
+	Cosmere's	en-US
 	Cytoverse	en-US
 	Daedric	en-US
 	Dalinar	en-US
@@ -957,6 +976,7 @@
 	Elden	en-US
 	Elhokar	en-US
 	Elric	en-US
+	Emberdark	en-US
 	Encanto	en-US
 	Ender's	en-US
 	Eorzean	en-US
@@ -1038,6 +1058,7 @@
 	Koppaite	en-US
 	Korok	en-US
 	Koroks	en-US
+	Kylo Ren	en-US
 	Kynareth	en-US
 	Kynareth's	en-US
 	l4d2	en-US
@@ -1163,6 +1184,7 @@
 	Stormlight	en-US
 	stormlight	en-US
 	Sunreach	en-US
+	Supergirl	en-US
 	Szeth	en-US
 	Szeth's	en-US
 	Taldain	en-US
@@ -1608,6 +1630,7 @@
 	Aksarben	en-US
 	Ameristar	en-US
 	Ameritrade	en-US
+	Bayliss	en-US
 	Bellevue	en-US
 	Benson	en-US
 	Berkshire	en-US
@@ -1621,6 +1644,7 @@
 	ConAgra	en-US
 	Concordia	en-US
 	Cornhusker	en-US
+	Council Tucky	en-US
 	Cunningham	en-US
 	Desoto	en-US
 	Doorly	en-US
@@ -1670,6 +1694,7 @@
 	Plattsmouth	en-US
 	Pottawattamie	en-US
 	Ralston	en-US
+	Rebath	en-US
 	Rockbrook	en-US
 	Rosenblatt	en-US
 	Sarpy	en-US
@@ -2747,6 +2772,7 @@
 	backend	en-US
 	backends	en-US
 	basename	en-US
+	Batocera	en-US
 	Blazor	en-US
 	CC's	en-US
 	ch57x	en-US
@@ -2829,6 +2855,7 @@
 	MacBook	en-US
 	macropad	en-US
 	macropads	en-US
+	magsafe	en-US
 	mailhost	en-US
 	MindTheGapps	en-US
 	mssql	en-US
@@ -2912,6 +2939,7 @@
 	WebEx	en-US
 	WebExs	en-US
 	whitespace	en-US
+	XBMC	en-US
 	xda	en-US
 	Xiaomi	en-US
 	Xiaomi Redmi	en-US

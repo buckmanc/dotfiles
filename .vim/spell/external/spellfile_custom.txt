@@ -1,4 +1,4 @@
-2921
+2949
 3D
 achey
 adamantine
@@ -50,6 +50,7 @@ attagirls
 audiobook
 audiobooks
 autocatching
+autothysis
 axe
 axe's
 B2B
@@ -112,6 +113,7 @@ caffeination
 calc
 calcifications
 calcs
+camo
 cancelled
 cancelling
 Canfield's
@@ -225,12 +227,14 @@ dodgeball
 doneness
 donut
 doofus
+doula
 DQ
 dropbox
 dryables
 duddy
 dudette
 Duggar
+Dunkin' Donuts
 Duplo
 Duplos
 durian
@@ -277,6 +281,8 @@ foregoed
 frans
 freakout
 friendos
+frisbee
+frisbees
 frutti
 fuddy
 Fukushima
@@ -352,6 +358,7 @@ HTTSKWLALSKWT
 hubbers
 hun
 hurty
+HVAC
 hyperdrive
 Ibanez
 ideation
@@ -394,6 +401,7 @@ journalling
 joven
 joycon
 joycons
+JSAB
 judgy
 Jumanji
 Juneteenth
@@ -421,6 +429,7 @@ Larkwood's
 lavalier
 Layton
 Legos
+Lenexa
 Lenscrafters
 LeVar
 Levenger
@@ -464,6 +473,7 @@ Meeka
 megalodon
 meme'd
 Menards
+mentee
 merch
 metalcore
 metroidvania
@@ -667,6 +677,7 @@ secondaries
 secrеting
 selah
 Sephora
+Sevcon
 SGDQ
 SGDQ2017
 SGDQ2018
@@ -681,6 +692,7 @@ shakey
 Shang
 Shia
 shifter
+Shirobon
 shitshow
 Shoney's
 shoppy
@@ -704,6 +716,7 @@ snuck
 societally
 sockies
 sp
+Spiderbait
 spilt
 spoop
 spotify
@@ -749,8 +762,10 @@ tiktoks
 timelines
 timestamped
 timestamps
+timey
 tippy
 todo
+Tolkienian
 Tollywood
 toml
 toon
@@ -759,6 +774,7 @@ Tracfone
 transgressive
 transphobic
 treaters
+trepidatious
 trippy
 Trumpers
 tupper
@@ -773,6 +789,7 @@ uncategorized
 uncomplicatedly
 underpowered
 undiagnosed
+unfalsifiable
 unfort
 ungrounded
 ungrouped
@@ -781,6 +798,7 @@ United Healthcare's
 unjam
 unjamming
 unkillable
+unmovingly
 Uno
 unparsable
 unregrettable
@@ -872,7 +890,7 @@ Zenni
 zonked
 zonking
 Zootopia
-3061
+2956
 Adolin
 Adolin's
 Adonalsium
@@ -935,6 +953,7 @@ coppermind
 Coruscanti
 Cosmere
 cosmere
+Cosmere's
 Cytoverse
 Daedric
 Dalinar
@@ -956,6 +975,7 @@ Elantris
 Elden
 Elhokar
 Elric
+Emberdark
 Encanto
 Ender's
 Eorzean
@@ -1037,6 +1057,7 @@ Koopa
 Koppaite
 Korok
 Koroks
+Kylo Ren
 Kynareth
 Kynareth's
 l4d2
@@ -1162,6 +1183,7 @@ Stormblessed
 Stormlight
 stormlight
 Sunreach
+Supergirl
 Szeth
 Szeth's
 Taldain
@@ -1607,6 +1629,7 @@ zolpidem
 Aksarben
 Ameristar
 Ameritrade
+Bayliss
 Bellevue
 Benson
 Berkshire
@@ -1620,6 +1643,7 @@ Cass
 ConAgra
 Concordia
 Cornhusker
+Council Tucky
 Cunningham
 Desoto
 Doorly
@@ -1669,6 +1693,7 @@ Papillion
 Plattsmouth
 Pottawattamie
 Ralston
+Rebath
 Rockbrook
 Rosenblatt
 Sarpy
@@ -2746,6 +2771,7 @@ backdoors
 backend
 backends
 basename
+Batocera
 Blazor
 CC's
 ch57x
@@ -2828,6 +2854,7 @@ M2
 MacBook
 macropad
 macropads
+magsafe
 mailhost
 MindTheGapps
 mssql
@@ -2911,6 +2938,7 @@ Wayback
 WebEx
 WebExs
 whitespace
+XBMC
 xda
 Xiaomi
 Xiaomi Redmi
