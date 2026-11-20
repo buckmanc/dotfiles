@@ -42,11 +42,11 @@
       "type": "shell",
       "key": ""
     },
-    {
-      "type": "datetime",
-      "key": "󰃭"
-      // "format": "{1}d {2}h {3}m"
-    },
+    // {
+    //   "type": "datetime",
+    //   "key": "󰃭"
+    //   // "format": "{1}d {2}h {3}m"
+    // },
     {
       "type": "uptime",
       "key": "󰥔",

@@ -8,8 +8,6 @@ then
 	exit 1
 fi
 
-
-
 exPath="$1"
 ext="${exPath##*.}"
 dir="$(dirname "$exPath")"
@@ -25,8 +23,18 @@ done
 crf=18
 preset=slower
 
-# ffmpeg -hide_banner -f concat -safe 0 -i "$fileLog" -c copy "$dir/merged.$ext"
-# ffmpeg -hide_banner -f concat -safe 0 -i "$fileLog" -vcodec libx264 -crf "$crf" -vf yadif=1 -c:a aac -preset "$preset" "$dir/merged.mp4"
+# use a package to parse the output if available
+if type ffmpeg-progress-yield > /dev/null 2>&1
+then
+	progress="ffmpeg-progress-yield --progress"
+else
+	progress=""
+fi
+
+# TODO determine if we can copy codecs or if we need to re-encode
+
+# $progress ffmpeg -hide_banner -f concat -safe 0 -i "$fileLog" -c copy "$dir/merged.$ext"
+# $progress ffmpeg -hide_banner -f concat -safe 0 -i "$fileLog" -vcodec libx264 -crf "$crf" -vf yadif=1 -c:a aac -preset "$preset" "$dir/merged.mp4"
 ffmpeg -hide_banner -f concat -safe 0 -i "$fileLog" -c copy "$dir/merged.mp4"
 
 rm -f "$fileLog"

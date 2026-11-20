@@ -342,7 +342,8 @@ fi
 
 if (type pay-respects > /dev/null 2>&1)
 then
-	eval "$(pay-respects bash --alias fuck)"
+	eval "$(pay-respects bash --nocnf --alias fuck)"
+	export _PR_AI_DISABLE=1
 else
 	alias fuck="echo 'fr'"
 fi

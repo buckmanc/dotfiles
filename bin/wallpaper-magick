@@ -309,6 +309,14 @@ then
 	targetHeight="$(echo "${height} * ${termResRatio}" | bc -l)"
 	targetWidth=$(echo "${targetHeight}*(${aspectRatio})" | bc -l)
 
+	# set a limit on how wide terminal-corner graphics can be
+	# if it passes that limit, recalculate based on width instead of height
+	if [[ "$mode" == "terminal-corner" && "$(echo "$width > ($targetWidth * 0.60)" | bc -l)" == 1 ]]
+	then
+		targetWidth="$(echo "${width} * ${termResRatio}" | bc -l)"
+		targetHeight=$(echo "${targetWidth}/(${aspectRatio})" | bc -l)
+	fi
+
 	if [[ -z "$widthOffsetOutputPerc" ]]
 	then
 		widthOffsetOutputPerc=0

@@ -31,7 +31,6 @@ alias ZZ=":q"
 alias dc="cd"
 # long exa
 alias lexa='exa --long --no-permissions --no-user --icons --time-style long-iso'
-alias fuck="echo 'fr'"
 
 # aliases for bin stuff
 alias xleep='xsleep'

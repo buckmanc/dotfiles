@@ -48,7 +48,7 @@ if has("eval")
 		let s:vimDataDir = substitute($LOCALAPPDATA, '\\', '/', 'g') . '/vim/'
 	endif
 
-	let &viminfo .= ',n' . s:vimDataDir . '/viminfo'
+	let &viminfo .= ',n' . s:vimDataDir . 'viminfo'
 
 	" these setting vars are comma delineated
 	" which means any paths assigned to them need to have the commas escaped
@@ -218,7 +218,22 @@ augroup FileTypeSpecificAutocommands
 	autocmd BufNewFile,BufRead *.bqsql set filetype=sql
 	autocmd BufNewFile,BufRead *.hlsl set filetype=c
 	autocmd BufNewFile,BufRead *.MD set filetype=markdown " uppercase markdown is still markdown
+
+	" don't prompt to save piped content
 	autocmd StdinReadPost * set nomodified
+
+	" guess / recognize piped json from starting and closing braces
+	function! s:DetectJSON()
+		if &filetype ==# ''
+			let l:first = getline(1)
+			let l:last  = getline('$')
+			if l:first =~# '^\s*[{[]' && l:last =~# '[}\]]\s*$'
+				setfiletype json
+			endif
+		endif
+	endfunction
+
+	autocmd StdinReadPost * call s:DetectJSON()
 
 	" autocommand actions
 	autocmd FileType cs setlocal tabstop=4 shiftwidth=4 softtabstop=4 expandtab
@@ -230,6 +245,8 @@ augroup FileTypeSpecificAutocommands
 	" file type and BufNewFile autocommands cannot be combined
 	autocmd FileType sh,python silent! ShebangInsert
 	autocmd FileType bash call BaShebang()
+	" create missing dirs
+	autocmd BufWritePre * if !isdirectory(expand('<afile>:p:h')) | call mkdir(expand('<afile>:p:h'), 'p') | endif
 
 	" doesn't work
 	" autocmd FileChangedRO * echohl WarningMsg | echo "read-only file" | echohl None
@@ -255,7 +272,7 @@ if filereadable(expand("~/.vim/plug.vim"))
 	source ~/.vim/plug.vim
 
 	" plugins
-	call plug#begin('~/.vim/plugged')
+	call plug#begin(s:vimDataDir . 'plugged')
 
 	Plug 'tpope/vim-sensible'	" tpope's sensible defaults
 	Plug 'tpope/vim-sleuth'		" hueristic file options
@@ -290,6 +307,8 @@ if filereadable(expand("~/.vim/plug.vim"))
 	" let g:airline_theme='minimalist' " real good but a little hard to read
 	" let g:airline_theme='monochrome' " as simple as it gets
 	let g:airline_theme='raven'
+	" explicit extension paths for systems with slow file system scans
+	let g:airline_extensions = ['quickfix', 'term', 'branch', 'fugitiveline', 'whitespace', 'wordcount', 'keymap', 'searchcount']
 	let g:airline_powerline_fonts = 1
 	" let g:airline#extensions#tabline#formatter = 'unique_tail_improved'
 	let g:airline#extensions#tabline#formatter = 'unique_tail'
@@ -360,7 +379,10 @@ if filereadable(expand("~/.vim/plug.vim"))
 	let g:shebang#blank_line = 1
 	let g:shebang#shebangs = {
 				\ 'sh': '#!/usr/bin/env bash',
-				\ 'termux': '#!/data/data/com.termux/files/usr/bin/bash'
+				\ 'termux': '#!/data/data/com.termux/files/usr/bin/bash',
+				\ 'pwsh':	'#!/usr/bin/env pwsh',
+				\ 'powershell':	'#!/usr/bin/env pwsh',
+				\ 'ps1':	'#!/usr/bin/env pwsh',
 				\ }
 	" let g:ale_linters = {
 	"     \ 'markdown': ['harper'],

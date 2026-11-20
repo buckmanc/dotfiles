@@ -3,15 +3,49 @@
 set -m
 
 progNames=()
+optQuiet=0
 
 for arg in "$@"
 do
-	if [[ "$arg" == "-"* ]]
+	if [[ "$arg" =~ ^\-\-?q(iet)?$ ]]
+	then
+		optQuiet=1
+	elif [[ "$arg" == "-"* ]]
 	then
 		echo "I have no idea what $arg means"
 		exit 1
 	else
 		progNames+=("$arg")
+	fi
+done
+
+# map some simple names into bullshit names
+for i in "${!progNames[@]}"
+do
+	progName="${progNames[i]}"
+	newProgName=''
+	
+	case "$progName" in
+		word)
+			newProgName='winword'
+			;;
+		outlook)
+			progNames+=("olk")
+			;;
+		teams)
+			newProgName="ms-teams"
+			progNames+=("msteams")
+			;;
+		onenote)
+			progNames+=("onenotem")
+			;;
+		*)
+			;;
+	esac
+
+	if [[ -n "$newProgName" ]]
+	then
+		progNames[i]="$newProgName"
 	fi
 done
 
@@ -34,7 +68,11 @@ then
 
 	if [[ -z "$jorbs" ]]
 	then
-		echo "nothing to kill"
+		if [[ "$optQuiet" == 0 ]]
+		then
+			echo "nothing to kill"
+		fi
+
 		exit 1
 	fi
 

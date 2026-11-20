@@ -7,6 +7,10 @@ then
 		if [[ -f "$arg" ]]
 		then
 			"$HOME/bin/xshellcheck" "$arg"
+			if [[ ! -x "$arg" ]]
+			then
+				echo "file not executable"
+			fi
 		fi
 	done
 
