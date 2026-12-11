@@ -25,6 +25,15 @@ then
 	echo "$output" | \
 		column --table --table-columns-limit 3 --separator ' ' --output-separator ' ' | \
 		grep -iP "$warningErrorRegex"
+
+	# TODO handle multiple files better
+	for file in "$@"
+	do
+		if [[ -f "$file" &&  ! -x "$file" ]]
+		then
+			echo "file not executable"
+		fi
+	done
 	
 	# return an error code if shellcheck detects an "error" level problem
 	# makes edit - check - run loop easier

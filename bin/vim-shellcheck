@@ -6,10 +6,15 @@ then
 	do
 		if [[ -f "$arg" ]]
 		then
-			"$HOME/bin/xshellcheck" "$arg"
-			if [[ ! -x "$arg" ]]
+			fileNameFulle="$(basename "$arg")"
+			fileExt="${fileNameFulle#*.}"
+			fileExt="${fileExt,,}"
+
+			if [[ "$fileExt" == "md" ]]
 			then
-				echo "file not executable"
+				"$HOME/bin/xmarkdownlint" "$arg"
+			else
+				"$HOME/bin/xshellcheck" "$arg"
 			fi
 		fi
 	done

@@ -54,12 +54,20 @@ if has("eval")
 	" which means any paths assigned to them need to have the commas escaped
 	" you're right, commas should *never* be in your home dir
 	" but some things cannot be controlled
-	let vimDirCommaless=escape(s:vimDataDir, ',')
-	let &undodir=vimDirCommaless . 'undodir'	" where to save undo history
+	let s:vimDirCommaless=escape(s:vimDataDir, ',')
+	let &undodir=s:vimDirCommaless . 'undodir'	" where to save undo history
 	set undofile			" enable persistent undo
-	let &backupdir=vimDirCommaless . 'backupdir'  " backups
+	let &backupdir=s:vimDirCommaless . 'backupdir'  " backups
 	set backup
-	let &directory=vimDirCommaless . 'swap'
+	let &directory=s:vimDirCommaless . 'swap'
+
+	" swap in a comma escaped home dir into rtp
+	" \V match as literal, not regex
+	" \=escape insert literally
+	let s:home=expand('~')
+	if s:home =~ ','
+		let &rtp = substitute(&rtp, '\V' . escape(s:home, '\'), '\=escape(s:home, ",")', 'g')
+	endif
 endif
 
 " filenames can have space, comma, ampersand... sigh
@@ -113,41 +121,24 @@ if has("eval")
 	" glob isn't working with full paths under termux
 	" keeping as a fallback
 	if expand('~') =~? 'termux' && executable('find')
-		let spellFileList = split(system('find "$HOME/.vim/spell" -type f -iname "*.add" | sort'), '\n')
+		let s:spellFileList = split(system('find "$HOME/.vim/spell" -type f -iname "*.add" | sort'), '\n')
 	else
-		let spellFileList = sort(glob(expand('~/.vim/spell') . '/*.add', 1, 1))
+		let s:spellFileList = sort(glob(expand('~/.vim/spell') . '/*.add', 1, 1))
 	endif
 
-	for d in spellFileList
-		if (filereadable(d))
+	call filter(s:spellFileList, 'filereadable(v:val)')
 
-			" compile the file if needed
-			if (!filereadable(d . '.spl') || getftime(d) > getftime(d . '.spl'))
-				echo 'updated spell file: ' . fnamemodify(d, ':t:r')
-				silent exec 'mkspell! ' . fnameescape(d)
-			endif
-
-			" append the file path to the list
-
-			" spellfile is comma delineated
-			" so commas in the paths must be escaped
-			" can't escape earlier as it breaks file system functions
-			let d = escape(d, ',')
-
-			if (len(spellPaths) == 0)
-				let spellPaths=fnameescape(d)
-			else
-				let spellPaths=spellPaths . "," . fnameescape(d)
-			endif
-
-			" echo d
-			" echo spellPaths
+	" compile the file if needed
+	for s:d in s:spellFileList
+		if !filereadable(s:d . '.spl') || getftime(s:d) > getftime(s:d . '.spl')
+			echo 'updated spell file: ' . fnamemodify(s:d, ':t:r')
+			silent exec 'mkspell! ' . fnameescape(s:d)
 		endif
 	endfor
 
 	" update the spell file setting
-	if len(spellPaths)
-		exec 'set spellfile=' . spellPaths
+	if !empty(s:spellFileList)
+		let &spellfile = join(map(copy(s:spellFileList), 'escape(v:val, ",")'), ',')
 	endif
 
 	" custom date insert command
@@ -186,19 +177,39 @@ if has("eval")
 	" TODO: throws "too many args" when called more than once after writing changes on the first run
 	command -bang GitAddMe :call GitAddMeFunc(<bang>0)
 
+	function! Footnote() range
+	  for lnum in range(a:firstline, a:lastline)
+		let line = getline(lnum)
+		let date = matchstr(line, '\<\d\{4}-\d\{2}-\d\{2}\>')
+		if date !=# ''
+		  call setline(lnum, line . '[^owh-' . date . ']')
+		endif
+	  endfor
+	endfunction
+
+	nnoremap <leader>f :call Footnote()<CR>
+	vnoremap <leader>f :call Footnote()<CR>
+
+	function! YankUrl()
+	  let url = matchstr(expand('<cWORD>'), 'https\?://[^>)\]]*')
+	  let b64 = substitute(system('base64 -w0', url), '\n', '', 'g')
+	  call writefile(["\e]52;c;" . b64 . "\x07"], '/dev/tty', 'b')
+	endfunction
+	nnoremap <leader>u :call YankUrl()<CR>
+
 	" create some internal dirs if they don't exist
 	" with support for multiple values
 	" and escaped commas
-	let dirsToMake=&undodir . ',' . &backupdir . ',' . &directory
+	let s:dirsToMake=&undodir . ',' . &backupdir . ',' . &directory
 
 	" split on comma not preceded by backslash
-	for dir in split(dirsToMake, '\(\\\)\@<!,')
+	for dir in split(s:dirsToMake, '\(\\\)\@<!,')
 		" unescape the path
-		let dir = substitute(dir, '\\,', ',', 'g')
+		let s:dir = substitute(dir, '\\,', ',', 'g')
 
 		" mkdir if it doesn't exist
-		if !isdirectory(dir)
-			call mkdir(dir, "p")
+		if !isdirectory(s:dir)
+			call mkdir(s:dir, "p")
 		endif
 	endfor
 endif
@@ -414,6 +425,9 @@ endif " vim-plug exists
 "
 " Only do this part when compiled with support for autocommands.
 if has("autocmd")
+augroup gfwPositionRestore
+    au!
+
     " Set UTF-8 as the default encoding for commit messages
     autocmd BufReadPre COMMIT_EDITMSG,MERGE_MSG,git-rebase-todo setlocal fileencoding=utf-8
 
@@ -431,6 +445,7 @@ if has("autocmd")
       autocmd Filetype diff
       \ highlight WhiteSpaceEOL ctermbg=red |
       \ match WhiteSpaceEOL /\(^+.*\)\@<=\s\+$/
+augroup end
 endif " has("autocmd")
 
 if filereadable(expand('~/.vimrc_local'))
