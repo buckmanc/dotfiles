@@ -52,6 +52,7 @@ linkylink(){
 			fi
 		fi
 
+		# TODO should be /D if it's a non-local volume
 		local junctionArg
 		if [[ -d "$source" ]]
 		then

@@ -190,12 +190,8 @@ if has("eval")
 	nnoremap <leader>f :call Footnote()<CR>
 	vnoremap <leader>f :call Footnote()<CR>
 
-	function! YankUrl()
-	  let url = matchstr(expand('<cWORD>'), 'https\?://[^>)\]]*')
-	  let b64 = substitute(system('base64 -w0', url), '\n', '', 'g')
-	  call writefile(["\e]52;c;" . b64 . "\x07"], '/dev/tty', 'b')
-	endfunction
-	nnoremap <leader>u :call YankUrl()<CR>
+	" title case the current selection
+	xnoremap <leader>t ugv:keeppatterns s/\%V\<\(\k\)\(\%(\k\|'\)*\)/\u\1\2/ge<CR>
 
 	" create some internal dirs if they don't exist
 	" with support for multiple values

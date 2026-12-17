@@ -153,6 +153,7 @@ addtopath "${LOCALAPPDATA}/Google/Cloud SDK/google-cloud-sdk/bin"
 addtopath "/c/Program Files/SqlCmd"
 addtopath "${LOCALAPPDATA}/Programs/Exiftool"
 addtopath "/c/Program Files/GitHub CLI"
+addtopath "/user/local/lib/node_modules"
 
 if [[ -d "${ANDROID_HOME}" ]]
 then
@@ -339,6 +340,9 @@ if [[ "$OSTYPE" == "cygwin" ]]
 then
 	# bug fix for grep on Windows
 	export LC_ALL="en_US.UTF-8"
+
+	# fail ln -s outright instead of falling back to deep copy
+	export MSYS=winsymlinks:nativestrict
 fi
 
 if (type pay-respects > /dev/null 2>&1)

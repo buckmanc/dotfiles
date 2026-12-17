@@ -147,7 +147,7 @@ do
 				echo "opening regular url"
 			fi
 
-			("${urlOpeny [@]}" "$url")
+			("${urlOpeny[@]}" "$url")
 		fi
 
 		seen[$url]=1
