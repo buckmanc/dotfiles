@@ -1,5 +1,5 @@
 # Gboard Dictionary version:1
-	2949	en-US
+	2951	en-US
 	3D	en-US
 	achey	en-US
 	adamantine	en-US
@@ -335,6 +335,7 @@
 	hearted	en-US
 	hella	en-US
 	hellscape	en-US
+	Hemant Mehta	en-US
 	hexmas	en-US
 	HIPAA	en-US
 	hissy	en-US
@@ -442,6 +443,7 @@
 	lofi	en-US
 	Logitech	en-US
 	Longaberger	en-US
+	loogies	en-US
 	lort	en-US
 	loth	en-US
 	lovey-dovey	en-US
@@ -891,7 +893,6 @@
 	zonked	en-US
 	zonking	en-US
 	Zootopia	en-US
-	2956	en-US
 	Adolin	en-US
 	Adolin's	en-US
 	Adonalsium	en-US
@@ -1662,6 +1663,7 @@
 	Gavilon	en-US
 	Gretna	en-US
 	Halleck	en-US
+	Harvell	en-US
 	Hathaway	en-US
 	Heafey Heafey Hoffmann Dworak	en-US
 	Heafey Hoffmann Dworak Cutler	en-US
